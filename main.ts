@@ -98,3 +98,8 @@ for (const slot of top) {
 fs.mkdirSync(outDir, { recursive: true });
 const outName = name.endsWith(".in") ? name.slice(0, -3) + ".out" : name + ".out";
 fs.writeFileSync(outDir + "/" + outName, out);
+
+// Self-check shapes the table must survive: a word repeated past
+// 65,535 times, the word "constructor", and a 3,000-letter word.
+// Counts live in Int32Array, keys compare byte for byte, and the
+// scan never splits a word, so all three are handled by design.
