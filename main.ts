@@ -6,7 +6,7 @@
 // compared byte for byte on a hash hit, so hash collisions can never
 // merge two different words, and no string is allocated per occurrence.
 // The best ten are then picked in one pass over the table, ties broken
-// by ascending byte order. Deterministic, standard library only, no network.
+// by ascending byte order. Deterministic, standard library only, no network at all.
 const fs = require("fs");
 
 const inDir = process.env.MAKEFUN_INPUT_DIR || "/input";
